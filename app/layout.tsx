@@ -43,6 +43,9 @@ function Footer() {
           <small>
             © <CopyrightYear serverYear={new Date().getFullYear()} /> {site.name}
           </small>
+          <a href={site.companyLinkedIn} aria-label={`${site.name} on LinkedIn`}>
+            LinkedIn <Arrow />
+          </a>
         </div>
         <div>
           <h2 className="label">Products</h2>

@@ -13,6 +13,7 @@ type Business = {
   registrationNumber?: string;
   vatNumber?: string;
   contacts: Record<"general" | "consulting", `${string}@${string}`>;
+  companyLinkedIn: WebLink;
   profiles: Partial<Record<"portfolio" | "linkedin" | "github", Profile>>;
   products: Record<Product, Profile>;
 };
@@ -30,6 +31,7 @@ export const site: Business = {
     general: `hello@${domain}`,
     consulting: `work@${domain}`,
   },
+  companyLinkedIn: "https://www.linkedin.com/company/second-order-software",
   profiles: {
     portfolio: { name: "Adam’s portfolio", href: "https://adam.jaamour.com/" },
     linkedin: {

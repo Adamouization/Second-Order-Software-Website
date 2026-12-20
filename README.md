@@ -46,6 +46,41 @@ The root `brand/` directory is for files kept in Git outside the website's publi
 
 Lettering is outlined or rasterised using Inter; the graphics require no external fonts.
 
+### Product footer attribution — awaiting visual approval
+
+[Compare all three options on light and dark footers](brand/badges/comparison.png). The sheet shows 24 CSS px badges at 2× resolution. The `built-by` and `part-of` SVGs in `brand/badges/` are review files only. The preferred “A Second Order Software product.” pair lives in `public/brand/badges/`. Both SVGs are transparent, with the ∂² mark included in the artwork. The suffix describes the **footer background**.
+
+After visual approval and separate approval for each product, use this example for a light footer. For a fixed dark footer, change the filename to `product-dark.svg`.
+
+```html
+<a class="studio-credit" href="https://secondorder.software">
+  <img src="https://secondorder.software/brand/badges/product-light.svg"
+       width="258" height="24" alt="A Second Order Software product.">
+</a>
+```
+
+If the footer follows the operating system theme, use this responsive version. For a product with its own theme switch, choose the image from the active footer theme instead.
+
+```html
+<a class="studio-credit" href="https://secondorder.software">
+  <picture>
+    <source media="(prefers-color-scheme: dark)"
+            srcset="https://secondorder.software/brand/badges/product-dark.svg">
+    <img src="https://secondorder.software/brand/badges/product-light.svg"
+         width="258" height="24" alt="A Second Order Software product.">
+  </picture>
+</a>
+```
+
+```css
+.studio-credit { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; }
+.studio-credit picture { min-width: 0; }
+.studio-credit img { display: block; max-width: 100%; height: auto; }
+.studio-credit:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+```
+
+Deploy the studio assets first and check both URLs return `200` with `image/svg+xml`. If hosting remotely, allow `https://secondorder.software` in the product's `img-src` policy and review the cross-site request with its privacy owner. Alternatively, self-host the approved files on the product and change only the image URLs. Keep the studio link, descriptive alt text and visible keyboard focus. Check contrast, narrow screens and both themes before publishing.
+
 ## Contact routing
 
 `app/site.ts` holds public identity, domain, contacts, profiles and product links. Confirm delivery to `hello@secondorder.software` for general and privacy enquiries and `work@secondorder.software` for consulting. Check outside-work and IP restrictions before accepting projects.

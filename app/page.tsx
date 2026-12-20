@@ -22,6 +22,7 @@ const structuredData = {
       url: `${origin}/`,
       logo: `${origin}/brand/logo.svg`,
       email: site.contacts.general,
+      sameAs: [site.companyLinkedIn],
       founder: {
         "@type": "Person",
         name: site.founder,
