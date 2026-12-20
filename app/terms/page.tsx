@@ -3,6 +3,7 @@ import { Email, Notice, noticeMetadata } from "../notices";
 import { site } from "../site";
 
 export const metadata = noticeMetadata(
+  "/terms",
   "Website terms",
   `Terms for using ${site.domain}, including permitted use, ownership and the scope of consulting enquiries.`,
 );

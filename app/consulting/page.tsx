@@ -3,11 +3,11 @@ import { pageMetadata, site } from "../site";
 import Enquiry from "./enquiry";
 import styles from "./consulting.module.css";
 
-const title = `Software, Data Science & AI Consulting — ${site.name}`;
+const title = `Software Engineering, Data Science & AI Consulting UK — ${site.name}`;
 const description =
   "Work with us on bespoke software, predictive models and AI automation. We can build for you or join your team as a fractional CTO or engineering consultant.";
 
-export const metadata = pageMetadata(title, description);
+export const metadata = pageMetadata("/consulting", title, description);
 
 const specialisms = [
   {

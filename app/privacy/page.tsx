@@ -4,6 +4,7 @@ import { site } from "../site";
 import { ManageAnalytics } from "../analytics";
 
 export const metadata = noticeMetadata(
+  "/privacy",
   "Privacy notice",
   `How ${site.name} handles visits, analytics and enquiries, and how to exercise your privacy rights.`,
 );

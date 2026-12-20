@@ -51,11 +51,42 @@ export const site: Business = {
   },
 };
 
-export function pageMetadata(title: string, description: string): Metadata {
+export const origin = `https://${site.domain}`;
+export const routes = [
+  "/",
+  "/about",
+  "/consulting",
+  "/legal",
+  "/privacy",
+  "/terms",
+] as const;
+export type Route = (typeof routes)[number];
+
+export function pageMetadata(
+  path: Route,
+  title: string,
+  description: string,
+): Metadata {
+  const url = new URL(path, origin).href;
+  const image = {
+    url: `${origin}/brand/og-image.png`,
+    width: 1200,
+    height: 630,
+    alt: `${site.name} — Engineering with foresight.`,
+  };
   return {
     title,
     description,
+    alternates: { canonical: url },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image],
+    },
     openGraph: {
+      url,
+      images: [image],
       title,
       description,
       siteName: site.name,

@@ -166,9 +166,22 @@ export function AnalyticsChoices() {
     applyChoice();
     return subscribe(applyChoice);
   }, []);
-  if (choice !== null) return null;
+  if (choice !== null && choice !== "loading") return null;
   return (
-    <aside className={styles.banner} aria-label="Analytics preferences">
+    <aside
+      className={styles.banner}
+      aria-label="Analytics preferences"
+      suppressHydrationWarning
+    >
+      {/* Keep the first visit stable and hide the prompt before first paint
+          for returning visitors. Only the hydrated component can start GTM. */}
+      {choice === "loading" && (
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(["accepted","rejected"].includes(localStorage.getItem("${key}")))document.currentScript.parentElement.hidden=true}catch{document.currentScript.parentElement.hidden=true}`,
+          }}
+        />
+      )}
       <div className={`wrap ${styles.content}`}>
         <Explanation />
         <Buttons />

@@ -2,8 +2,43 @@ import Image from "next/image";
 import Link from "next/link";
 import Plot from "./plot";
 import { Arrow, GeneralContact } from "./shared";
-import { site } from "./site";
+import { site, origin, pageMetadata } from "./site";
 import Philosophy from "./philosophy";
+
+export const metadata = pageMetadata(
+  "/",
+  `${site.name} — Software Engineering, Data Science & AI`,
+  `Explore independent software products by ${site.founder} and work with our UK studio on software engineering, predictive models and AI automation.`,
+);
+
+const organisationId = `${origin}/#organisation`;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": organisationId,
+      name: site.name,
+      url: `${origin}/`,
+      logo: `${origin}/brand/logo.svg`,
+      email: site.contacts.general,
+      founder: {
+        "@type": "Person",
+        name: site.founder,
+        url: site.profiles.portfolio?.href,
+        sameAs: site.profiles.linkedin?.href,
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${origin}/#website`,
+      url: `${origin}/`,
+      name: site.name,
+      inLanguage: "en-GB",
+      publisher: { "@id": organisationId },
+    },
+  ],
+};
 
 const productLinks = site.products;
 const products = [
@@ -105,6 +140,12 @@ const services = [
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
+      />
       <div className="hero wrap">
         <div className="relative z-10">
           <div className="label">

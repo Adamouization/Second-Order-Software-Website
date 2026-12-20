@@ -1,9 +1,13 @@
 import type { ReactNode } from "react";
-import { site, pageMetadata } from "./site";
+import { site, pageMetadata, type Route } from "./site";
 import styles from "./notices.module.css";
 
-export function noticeMetadata(title: string, description: string) {
-  return pageMetadata(`${title} — ${site.name}`, description);
+export function noticeMetadata(
+  path: Route,
+  title: string,
+  description: string,
+) {
+  return pageMetadata(path, `${title} — ${site.name}`, description);
 }
 
 export function Email({ consulting = false }: { consulting?: boolean }) {

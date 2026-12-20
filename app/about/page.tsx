@@ -4,6 +4,7 @@ import { Arrow, GeneralContact } from "../shared";
 import { pageMetadata, site } from "../site";
 
 export const metadata = pageMetadata(
+  "/about",
   `About ${site.founder} and ${site.name}`,
   `Meet the founder of ${site.name} and see how his work in Formula 1, data science and AI shapes the studio’s products.`,
 );

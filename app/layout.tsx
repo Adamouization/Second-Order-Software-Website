@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Arrow } from "./shared";
-import { site, pageMetadata } from "./site";
+import { site, origin } from "./site";
 import TradingDisclosure from "./trading-disclosure";
 import CopyrightYear from "./copyright-year";
 import { AnalyticsChoices, ManageAnalytics } from "./analytics";
@@ -9,11 +9,8 @@ import "@fontsource-variable/inter";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(`https://${site.domain}`),
-  ...pageMetadata(
-    `${site.name} — Independent UK Software Studio`,
-    `Explore products by ${site.founder} and work with ${site.name} on software engineering, data, AI and automation.`,
-  ),
+  metadataBase: new URL(origin),
+  title: site.name,
 };
 
 function Brand() {

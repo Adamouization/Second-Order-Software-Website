@@ -14,7 +14,39 @@ Use Node.js 24 and npm. Install the locked dependencies with `npm ci`, then run 
 
 ## Deploying on Vercel
 
-Import the repository into Vercel, select the Next.js preset and leave the root directory, build and output settings at their defaults. No secrets, database or environment variables are required. Connect the production domain under Project Settings → Domains.
+Adam controls publication. Use a Vercel project with Node.js 24.x, the Next.js preset, repository root, locked npm install (`npm ci`), `npm run build` and the default output directory. Use the Next.js runtime for headers and image optimisation. No secrets, database or environment variables are required.
+
+### Before publishing
+
+1. Complete [the privacy and business review](DATA-INVENTORY.md), including public establishment address, home nation, transfers, retention and consent. Approve the three legal drafts before removing draft labels. Confirm the asset permissions below. The sitemap includes the drafts, so keep previews protected until approval.
+2. Run `npm ci`, `npm run lint`, `npm run build`, then `npm start` on an unused port. Check the six pages, unknown URL, metadata, links, mobile navigation, keyboard focus, reduced motion, images and mocked provider flows below. Run Lighthouse in both mobile and desktop modes with a fresh browser profile.
+3. Add `secondorder.software` as the production domain in **Settings → Domains**. Add `www.secondorder.software` as a permanent redirect (308) to the apex, preserving path and query. Apply the project-specific DNS records Vercel displays at the DNS provider. Preserve existing MX, SPF, DKIM, DMARC and verification records. Check certificate issuance for both names and avoid conflicting forwarding rules.
+4. Review the build-time form override and analytics configuration below before exposing the deployment. A preview can reach the same services as production. Keep provider tests intercepted unless separately authorised.
+
+### After Adam deploys
+
+- Verify HTTP and `www` resolve to `https://secondorder.software` without loops, including a nested path and query. Inspect TLS and the final headers on pages, assets and a real 404. Confirm production has no unintended `noindex` response header or authentication challenge.
+- In Search Console add the Domain property `secondorder.software`. Add Google's supplied DNS TXT value, verify ownership and submit `https://secondorder.software/sitemap.xml`. Inspect each URL, its declared and selected canonical and `robots.txt`. Validate the homepage Organization and WebSite graph, including the founder portfolio. No verification token is embedded.
+- Check LinkedIn Post Inspector and X sharing previews against the public URLs, icons and `/brand/og-image.png`. Inspect the LinkedIn company banner crop on mobile and desktop before publishing. Repeat accessibility, performance and network/storage checks on the deployed site. Verify the two mailboxes and approved form delivery separately.
+
+### Production security
+
+`next.config.ts` sets production headers. HSTS lasts one year on the serving host; browsers honour it over HTTPS. Subdomains and preload are excluded. Framing is denied, MIME sniffing disabled and sensitive browser features restricted. The referrer policy sends only the origin across HTTPS origins.
+
+The CSP permits static Next.js inline hydration scripts and inline styles (`'unsafe-inline'`). It blocks script attributes and eval, limits external scripts to Google's tag host, restricts network destinations and allows Formspree submissions. **Inline script injection remains a risk.** This is an origin allowlist, not a nonce policy. Per-request nonces require dynamic rendering. GTM can execute code with page access after consent; review every tag. Verify actual provider redirects, tag requests and CSP reports in browser developer tools before changing the allowlist. No arbitrary preview, advertising or custom tag origins are enabled.
+
+### Brand kit
+
+The website serves `public/brand/logo.svg` (transparent mark for light surfaces, used in Organization JSON-LD) and `public/brand/og-image.png` (1200 × 630, Open Graph and X). `app/icon.svg`, `app/favicon.ico` (16/32/48) and `app/apple-icon.png` (180 × 180) use Next's metadata file conventions.
+
+The root `brand/` directory is for files kept in Git outside the website's public assets:
+
+- `brand/logos/` — `wordmark.svg` for light surfaces, plus `logo-dark.svg` and `wordmark-dark.svg` for dark surfaces. Reuse the public `logo.svg` for the light version of the standalone mark.
+- `brand/social/` — `linkedin-profile.png` (1200 × 1200) and `linkedin-banner.png` (4200 × 700, company page). The banner leaves space on the left for LinkedIn's profile overlay.
+
+Lettering is outlined or rasterised using Inter; the graphics require no external fonts.
+
+## Contact routing
 
 `app/site.ts` holds public identity, domain, contacts, profiles and product links. Confirm delivery to `hello@secondorder.software` for general and privacy enquiries and `work@secondorder.software` for consulting. Check outside-work and IP restrictions before accepting projects.
 
@@ -49,3 +81,24 @@ For local QA, intercept all external traffic **before navigation**. Stub the exa
 ## Content
 
 The homepage composition lives in `app/page.tsx`. The layout and individual routes use the shared metadata helper. The product illustrations use example data. The checklist icon comes from [Pokédex Checklist](https://www.pokedexchecklist.com/icon1.png); the paired images come from the [Toon Style AI](https://www.toonstyleai.app/) gallery (man with dog). Confirm permission to reuse these assets before publication.
+
+## Local production QA — 20 December 2026
+
+An isolated copy of the checkout used `npm ci --no-audit --no-fund`, lint, build and `next start` to avoid disturbing a running server. Source and lockfile matched the checkout. Node 24.18.0 ran under Rosetta on Apple Silicon; Next 16.5.3 prerendered all six routes. npm warned that the locked ESLint 9 release is out of support. No dependency upgrade or vulnerability audit was part of this check.
+
+Lighthouse 13.9.1, headless Chromium 159, one final fresh navigation per route and device, localhost HTTP, no analytics consent, external hosts blocked. Simulated mobile: 150 ms RTT, 1,638 Kbps, 4× CPU slowdown; desktop: 40 ms, 10,240 Kbps, 1×. Accessibility, Best Practices and SEO each scored 100 throughout. These lab results exclude real tag costs, network distance and hosting configuration.
+
+| Route | Performance mobile / desktop | LCP seconds mobile / desktop | Mobile CLS |
+| --- | --- | --- | --- |
+| `/` | 100 / 100 | 1.1 / 0.6 | 0.003 |
+| `/about` | 98 / 100 | 2.3 / 0.4 | 0.004 |
+| `/consulting` | 98 / 100 | 2.3 / 0.5 | 0.001 |
+| `/legal` | 100 / 100 | 1.8 / 0.5 | 0.001 |
+| `/privacy` | 98 / 100 | 2.3 / 0.5 | 0.010 |
+| `/terms` | 100 / 100 | 1.7 / 0.5 | 0.001 |
+
+Mobile total blocking time was 10 ms per route; desktop TBT and reported CLS were zero. The mobile homepage transferred 300 KiB, including 164 KiB of scripts, one 48 KiB Inter WOFF2 and 31 KiB of images. Rendering the prompt in the initial HTML reduced homepage mobile CLS from 0.180 to 0.003. With hydration delayed, content positions stayed stable for fresh, accepted, rejected, storage-blocked and JavaScript-disabled visits.
+
+- Chromium at 320, 390, 768, 1024 and 1440 px: checked navigation fit, image decoding, fonts, reduced motion, page metadata, mail links, real 404 with `noindex` and keyboard route home. Tested internal targets, keyboard controls and axe WCAG 2.0/2.1 A/AA at 320, 390, 768 and 1440 px with no violations detected. WebKit 27.2 at 375 px passed touch navigation, section links and saved rejection. Automated results do not replace assistive technology testing.
+- Verified headers, sitemap, robots, JSON-LD, icons and brand asset responses. Checked native and enhanced Formspree payloads with and without optional values, validation, spam handling, duplicate prevention and HTTP 422 recovery using interception. Simulated GTM acceptance, reload, client navigation, withdrawal across tabs and cookie removal under CSP. No live analytics or enquiry delivery.
+- External HEAD checks returned 200 for the four products, founder portfolio and causaLens. Manually verify LinkedIn (999) and ICO (403) in a normal browser. Repeat the deployment checks above after launch.
