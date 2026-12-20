@@ -1,0 +1,102 @@
+.banner {
+  background: #efedff;
+  border-bottom: 1px solid #d6d4ed;
+}
+.content,
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.content {
+  padding-block: 16px;
+  justify-content: space-between;
+  gap: 24px;
+}
+.content p,
+.dialog p {
+  font-size: 15px;
+  color: #383651;
+  line-height: 1.5;
+  max-width: 78ch;
+}
+.content p a,
+.dialog p a {
+  color: #3727d2;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.buttons {
+  flex: none;
+  flex-wrap: wrap;
+}
+.buttons button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 550;
+  background: var(--blue);
+  color: white;
+  cursor: pointer;
+}
+.buttons button:hover {
+  background: #3221d3;
+}
+.buttons button:focus-visible {
+  outline-color: var(--blue);
+}
+.buttons p {
+  flex-basis: 100%;
+}
+.manage {
+  font-weight: 540;
+  cursor: pointer;
+  letter-spacing: inherit;
+}
+.manage:hover {
+  color: var(--blue);
+}
+.dialog {
+  margin: auto;
+  width: min(92vw, 500px);
+  background: var(--paper);
+  color: inherit;
+  border-radius: 16px;
+  padding: clamp(20px, 4vw, 36px);
+}
+.dialog::backdrop {
+  background: #16132b99;
+}
+.dialog h2 {
+  font-size: 32px;
+}
+.dialog p,
+.dialog .buttons {
+  margin-bottom: 20px;
+}
+.dialog .manage {
+  min-height: 36px;
+  color: var(--blue);
+}
+@media (max-width: 880px) {
+  .content {
+    display: block;
+  }
+  .content p {
+    margin-bottom: 12px;
+  }
+  .buttons {
+    gap: 8px;
+  }
+}
+@media (max-width: 480px) {
+  .buttons button {
+    flex: 1;
+    padding: 10px 4px;
+    font-size: 13px;
+  }
+  .content p {
+    font-size: 14px;
+  }
+}

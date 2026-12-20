@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Arrow, productLinks } from "../shared";
+import { Arrow, GeneralContact } from "../shared";
+import { pageMetadata, site } from "../site";
 
-export const metadata = {
-  title: "About Adam Jaamour and Second Order Software",
-  description:
-    "Meet the founder of Second Order Software and see how his work in Formula 1, data science and AI shapes the studio’s products.",
-};
+export const metadata = pageMetadata(
+  `About ${site.founder} and ${site.name}`,
+  `Meet the founder of ${site.name} and see how his work in Formula 1, data science and AI shapes the studio’s products.`,
+);
 
 export default function About() {
   return (
@@ -21,20 +21,16 @@ export default function About() {
             Meet <em>Adam.</em>
           </h1>
           <p>
-            Adam Jaamour founded Second Order Software, an independent UK
-            studio. He builds his own products and works directly with your team
-            on software engineering, data science and automation with AI agents.
+            {site.founder} founded {site.name}, an independent UK studio. He
+            builds his own products and works directly with your team on
+            software engineering, data science and automation with AI agents.
           </p>
           <div className="actions flex flex-wrap">
-            <a className="text-link" href="https://adam.jaamour.com/">
-              Adam’s portfolio <Arrow />
-            </a>
-            <a
-              className="text-link"
-              href="https://www.linkedin.com/in/adamjaamour/"
-            >
-              LinkedIn <Arrow />
-            </a>
+            {Object.values(site.profiles).map(({ name, href }) => (
+              <a key={href} className="text-link" href={href}>
+                {name} <Arrow />
+              </a>
+            ))}
           </div>
         </div>
         <figure>
@@ -43,10 +39,10 @@ export default function About() {
             width={400}
             height={400}
             loading="eager"
-            alt="Adam Jaamour speaking into a microphone"
+            alt={`${site.founder} speaking into a microphone`}
           />
           <figcaption className="label">
-            Adam Jaamour &nbsp; / &nbsp; Founder
+            {site.founder} &nbsp; / &nbsp; Founder
           </figcaption>
         </figure>
       </div>
@@ -59,9 +55,9 @@ export default function About() {
           <p>
             Picking a film together sounds easy until you discover that only one
             of you can stream it. That’s the problem behind{" "}
-            <a href={productLinks.globe.href}>GlobeFlix</a>. It compares two
-            countries’ catalogues so you can start with the titles you both have
-            access to.
+            <a href={site.products.globe.href}>{site.products.globe.name}</a>.
+            It compares two countries’ catalogues so you can start with the
+            titles you both have access to.
           </p>
           <p>
             That’s the thinking behind the studio’s name. Ask what happens after
@@ -112,6 +108,7 @@ export default function About() {
           </Link>
         </div>
       </section>
+      <GeneralContact />
     </>
   );
 }

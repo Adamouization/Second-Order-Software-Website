@@ -1,0 +1,71 @@
+import type { ReactNode } from "react";
+import { site, pageMetadata } from "./site";
+import styles from "./notices.module.css";
+
+export function noticeMetadata(title: string, description: string) {
+  return pageMetadata(`${title} — ${site.name}`, description);
+}
+
+export function Email({ consulting = false }: { consulting?: boolean }) {
+  const email = consulting ? site.contacts.consulting : site.contacts.general;
+  return <a href={`mailto:${email}`}>{email}</a>;
+}
+
+type Part = { id: string; title: string; body: ReactNode };
+
+export function Notice({
+  title,
+  intro,
+  parts,
+}: {
+  title: string;
+  intro: string;
+  parts: Part[];
+}) {
+  return (
+    <article className={`wrap ${styles.notice}`}>
+      <div className={styles.head}>
+        <div className="label">
+          <i />
+          Draft for review
+        </div>
+        <h1>
+          {title}
+          <em>.</em>
+        </h1>
+        <p>{intro}</p>
+        <div className={styles.date}>
+          Last updated <time dateTime="2026-12-20">20 December 2026</time>
+        </div>
+      </div>
+      <div className={styles.layout}>
+        <aside>
+          <div className="label">On this page</div>
+          <ol>
+            {parts.map(({ id, title }, index) => (
+              <li key={id}>
+                <a href={`#${id}`}>
+                  <span aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  {title}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </aside>
+        <div>
+          {parts.map(({ id, title, body }, index) => (
+            <section key={id} id={id}>
+              <h2>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                {title}
+              </h2>
+              {body}
+            </section>
+          ))}
+        </div>
+      </div>
+    </article>
+  );
+}

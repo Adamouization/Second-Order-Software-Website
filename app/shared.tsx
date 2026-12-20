@@ -1,15 +1,23 @@
-export const productLinks = {
-  checklist: {
-    name: "Pokédex Checklist",
-    href: "https://www.pokedexchecklist.com/",
-  },
-  toon: { name: "ToonStyle", href: "https://www.toonstyleai.app/" },
-  globe: { name: "GlobeFlix", href: "https://www.globeflix.app/" },
-  receipt: {
-    name: "The Daily Receipt",
-    href: "https://www.thedailyreceipt.com/",
-  },
-};
+import { site } from "./site";
+
+export function GeneralContact() {
+  const email = site.contacts.general;
+  return (
+    <section id="contact" className="general-contact">
+      <div className="wrap">
+        <h2>Work with us.</h2>
+        <p>
+          What’s slowing your team down? Tell us what you’ve tried and what
+          you’d like to change.
+        </p>
+        <a href={`mailto:${email}`}>
+          {email}
+          <Arrow />
+        </a>
+      </div>
+    </section>
+  );
+}
 
 export function Arrow({
   direction = "diagonal",

@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import Plot from "./plot";
-import { Arrow, productLinks } from "./shared";
+import { Arrow, GeneralContact } from "./shared";
+import { site } from "./site";
 import Philosophy from "./philosophy";
 
+const productLinks = site.products;
 const products = [
   {
     ...productLinks.checklist,
@@ -115,16 +117,16 @@ export default function Home() {
             with <em>foresight.</em>
           </h1>
           <p>
-            Second Order Software builds its own products and helps teams solve
+            {site.name} builds its own products and helps teams solve
             problems with software, data and AI.
           </p>
           <div className="actions flex items-center">
             <a className="button" href="#products">
               Explore our products <Arrow direction="down" />
             </a>
-            <a href="#contact">
+            <Link href="/consulting">
               Work with us <Arrow />
-            </a>
+            </Link>
           </div>
         </div>
         <Plot />
@@ -158,6 +160,9 @@ export default function Home() {
             Bring Adam a product idea, a slow process or a technical decision
             you need to make.
           </p>
+          <Link href="/consulting" className="text-link mt-6">
+            Explore consulting <Arrow />
+          </Link>
         </div>
         <div>
           {services.map(([title, text], i) => (
@@ -186,13 +191,13 @@ export default function Home() {
               className="rounded-full"
             />
             <div>
-              Adam Jaamour<div className="label mt-1">Founder</div>
+              {site.founder}<div className="label mt-1">Founder</div>
             </div>
           </div>
         </div>
         <div className="space-y-6">
           <p>
-            Second Order Software was founded by Adam Jaamour, whose engineering
+            {site.name} was founded by {site.founder}, whose engineering
             experience spans Formula 1, financial services and artificial
             intelligence.
           </p>
@@ -211,6 +216,7 @@ export default function Home() {
           </Link>
         </div>
       </section>
+      <GeneralContact />
     </>
   );
 }

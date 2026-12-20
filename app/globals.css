@@ -421,22 +421,22 @@ h3 {
 .founder p {
   font-size: 19px;
 }
-#contact {
+.general-contact {
   background: var(--blue);
   color: white;
 }
-#contact h2 {
+.general-contact h2 {
   margin-bottom: 16px;
 }
-#contact p {
+.general-contact p {
   color: white;
 }
-#contact a {
+.general-contact a {
   margin-top: 32px;
   font-size: clamp(19px, 4.3vw, 64px);
   letter-spacing: -0.05em;
 }
-#contact a:hover {
+.general-contact a:hover {
   color: white;
   text-decoration: underline;
   text-decoration-thickness: 2px;

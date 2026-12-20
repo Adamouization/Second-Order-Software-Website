@@ -1,0 +1,117 @@
+.notice {
+  padding-bottom: clamp(40px, 6vw, 100px);
+  overflow-wrap: anywhere;
+}
+.head {
+  padding-block: clamp(48px, 6vw, 92px);
+}
+.head h1 {
+  font-size: clamp(40px, 6.2vw, 88px);
+  line-height: 1.07;
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+}
+.head p {
+  max-width: 60ch;
+  font-size: clamp(18px, 1.5vw, 21px);
+}
+.date {
+  margin-top: 24px;
+  font-size: 14px;
+  color: #5f5d72;
+}
+.layout {
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 28% 1fr;
+  gap: 8%;
+  align-items: start;
+}
+.layout aside {
+  position: sticky;
+  top: 0;
+  padding-top: 44px;
+}
+.layout ol {
+  margin-top: 18px;
+}
+.layout span {
+  color: var(--blue);
+  font:
+    500 13px ui-monospace,
+    monospace;
+}
+.layout aside a[href] {
+  padding: 8px 0;
+  font-size: 15px;
+  gap: 14px;
+}
+.layout section {
+  max-width: 720px;
+  padding-block: 42px;
+  scroll-margin-top: 15px;
+}
+.layout section:first-child {
+  border: 0;
+}
+.layout h2 {
+  display: flex;
+  gap: 18px;
+  align-items: baseline;
+  font-size: clamp(26px, 2.5vw, 36px);
+  letter-spacing: -0.045em;
+}
+.layout p,
+.layout ul {
+  font-size: clamp(17px, 1.25vw, 19px);
+  line-height: 1.7;
+  color: #484750;
+}
+.layout section > * + * {
+  margin-top: 16px;
+}
+.layout ul {
+  list-style: disc;
+  padding-left: 1.2em;
+}
+.layout li + li {
+  margin-top: 6px;
+}
+.layout li::marker {
+  color: var(--blue);
+}
+.layout section a[href] {
+  display: inline;
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.layout section a:hover {
+  color: #2516ac;
+}
+.layout strong {
+  font-weight: 620;
+  color: #202029;
+}
+.layout section:last-child {
+  padding-bottom: 0;
+}
+@media (max-width: 850px), (max-height: 650px) {
+  .layout {
+    display: block;
+  }
+  .layout aside {
+    position: static;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .layout li + li {
+    margin-top: 0;
+  }
+  .layout section {
+    padding-block: 34px;
+  }
+  .layout h2 {
+    gap: 12px;
+  }
+}
