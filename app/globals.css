@@ -418,7 +418,7 @@ h3 {
 .service h3 {
   margin-bottom: 10px;
 }
-#about p {
+.founder p {
   font-size: 19px;
 }
 #contact {
@@ -449,6 +449,280 @@ footer {
 footer small {
   font-size: 14px;
 }
+.foot-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.1fr;
+  gap: 30px;
+  padding: 18px 0 42px;
+}
+.foot-grid > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.foot-grid small {
+  color: #55555c;
+  line-height: 1.7;
+}
+.foot-grid .arrow {
+  width: 1em;
+}
+.foot-base {
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.profile,
+.question-intro,
+.notation {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  align-items: center;
+}
+.profile {
+  padding-block: clamp(58px, 6vw, 100px);
+  grid-template-columns: 1.4fr 1fr;
+}
+.profile p {
+  font-size: clamp(18px, 1.55vw, 23px);
+  max-width: 48ch;
+}
+.profile figure {
+  width: min(94%, 400px);
+  margin: auto;
+  position: relative;
+  isolation: isolate;
+}
+.profile figure::before {
+  content: "";
+  position: absolute;
+  inset: -7% -8% 14% 12%;
+  z-index: -1;
+  background: radial-gradient(#9d94ff 1px, transparent 1.4px) 0 0/12px 12px;
+}
+.profile img {
+  border-radius: 16px;
+}
+.profile figcaption {
+  margin-top: 18px;
+}
+.story p {
+  font-size: clamp(17px, 1.4vw, 19px);
+}
+.story p a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.text-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#philosophy {
+  background: #17162d;
+  color: white;
+  --divider: #41405a;
+  border: 0;
+}
+#philosophy .label,
+#philosophy em,
+.question-grid dd span {
+  color: #b4aaff;
+}
+#philosophy p {
+  color: #d6d5e6;
+  font-size: clamp(17px, 1.35vw, 20px);
+}
+.question-intro {
+  margin: 24px 0 56px;
+}
+.question-intro h3 {
+  font-size: clamp(40px, 4.35vw, 64px);
+  letter-spacing: -0.06em;
+  line-height: 1.08;
+}
+#philosophy .question-grid {
+  display: grid;
+  grid-template-columns: 18% 32% 1fr;
+  gap: 3%;
+  padding-bottom: 16px;
+}
+.question-grid:not(.label) {
+  border-top: 1px solid var(--divider);
+  padding-top: 20px;
+  font-size: clamp(16px, 1.35vw, 20px);
+  line-height: 1.5;
+}
+.question-grid dt {
+  font-weight: 600;
+}
+.question-grid dd:first-of-type {
+  color: #cccadd;
+}
+.question-grid dd:last-child {
+  display: flex;
+  gap: 16px;
+}
+.notation {
+  border-top: 1px solid var(--divider);
+  margin-top: 26px;
+  padding-top: 60px;
+  grid-template-columns: 4fr 6fr;
+}
+.notation h3 {
+  font-size: clamp(36px, 3.4vw, 50px);
+}
+.notation p {
+  margin-top: 18px;
+}
+.motion-diagram {
+  border: 1px solid #575473;
+  background: #252440;
+  border-radius: 16px;
+  padding: clamp(20px, 2.6vw, 42px);
+}
+.motion-diagram button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 106px;
+  min-height: 44px;
+  border-radius: 24px;
+  border: 1px solid #827fa8;
+  font-size: 14px;
+  cursor: pointer;
+}
+.motion-diagram button:hover {
+  background: #45416d;
+}
+.motion-diagram button:disabled {
+  visibility: hidden;
+}
+.motion-diagram svg {
+  margin: 18px 0 12px;
+}
+.motion-diagram ol {
+  margin-top: 26px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr;
+  gap: 16px;
+}
+.motion-diagram li {
+  font-size: 16px;
+  border-top: 1px solid #706d98;
+  padding-top: 12px;
+  text-wrap: pretty;
+}
+.motion-diagram .label {
+  font-size: 11px;
+  letter-spacing: 0.045em;
+}
+.motion-diagram li .label {
+  margin-bottom: 6px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .motion-diagram[data-playback="waiting"] :is(svg g, li) {
+    opacity: 0;
+  }
+  .motion-diagram:is([data-playback="playing"], [data-playback="paused"]) {
+    & .draw {
+      stroke-dasharray: 1;
+      animation: trace 1.35s ease-in-out both;
+    }
+    & .curve {
+      animation-delay: 4s;
+      animation-duration: 2s;
+    }
+    & .tangent {
+      animation: extend 1.4s ease-in-out 1.85s both;
+    }
+    & .gap-fill {
+      animation: reveal 1s ease 5.2s both;
+    }
+    & .outcome {
+      animation: reveal 0.5s ease 5.95s both;
+    }
+    & li {
+      animation: reveal 0.5s ease both;
+    }
+    & li:nth-child(2) {
+      animation-delay: 1.85s;
+    }
+    & li:nth-child(3) {
+      animation-delay: 6.1s;
+    }
+  }
+  .motion-diagram[data-playback="paused"] * {
+    animation-play-state: paused !important;
+  }
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes extend {
+  from {
+    clip-path: inset(0 71.43% 0 28.57%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (max-width: 1023px) {
+  .foot-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .foot-grid > div:first-child {
+    grid-column: 1/-1;
+  }
+  .notation {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .question-grid dd:last-child {
+    gap: 8px;
+  }
+}
+@media (max-width: 880px) {
+  header {
+    position: relative;
+    flex-direction: column;
+    gap: 12px;
+    padding-block: 16px 4px;
+  }
+  header a.brand {
+    align-self: flex-start;
+  }
+  nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+  }
+  nav a {
+    padding-block: 12px;
+  }
+  nav a:last-child {
+    position: absolute;
+    top: 16px;
+    right: 0;
+  }
+}
 @media (max-width: 960px) {
   .actions {
     font-size: 14px;
@@ -472,10 +746,10 @@ footer small {
     padding-block: 20px 8px;
   }
   a.brand {
-    font-size: 19px;
+    font-size: clamp(15px, 4.5vw, 19px);
   }
   .brand svg {
-    width: 34px;
+    width: clamp(26px, 8vw, 34px);
   }
   nav {
     font-size: 14px;
@@ -489,8 +763,57 @@ footer small {
     border: none;
   }
   nav a:last-child {
+    top: 18px;
     color: var(--blue);
     gap: 2px;
+  }
+  .profile,
+  .question-intro {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .profile figure {
+    margin: 24px auto 0;
+  }
+  .profile h1 {
+    font-size: min(14vw, 76px);
+  }
+  .foot-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 10px;
+  }
+  .foot-grid > div:last-child {
+    grid-column: 1/-1;
+  }
+  .foot-grid > div {
+    gap: 10px;
+  }
+  .foot-grid a:not(.brand) {
+    font-size: clamp(13px, 3.6vw, 15px);
+    min-height: 28px;
+    gap: 4px;
+  }
+  .question-intro {
+    margin: 16px 0 32px;
+    gap: 18px;
+  }
+  #philosophy .question-grid.label {
+    display: none;
+  }
+  #philosophy .question-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding-block: 22px;
+  }
+  .question-grid dt {
+    color: #b4aaff;
+  }
+  .notation {
+    margin-top: 8px;
+    padding-top: 36px;
+  }
+  .story p a {
+    display: inline;
   }
   .hero {
     padding-block: 54px 18px;
@@ -530,8 +853,17 @@ footer small {
   .split h2 {
     margin-bottom: 10px;
   }
-  #about p {
+  .founder p {
     font-size: 17px;
+  }
+}
+@media (max-width: 630px) {
+  .motion-diagram ol {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .motion-diagram li .label {
+    margin-bottom: 2px;
   }
 }
 @media (max-width: 385px) {
