@@ -1,5 +1,5 @@
 import Image from "next/image";
-import portrait from "../../public/adam-jaamour-speaking.webp";
+import portrait from "../../public/adam-jaamour-cambridge.webp";
 import Link from "next/link";
 import { Arrow, GeneralContact } from "../shared";
 import { pageMetadata, site } from "../site";
@@ -41,9 +41,9 @@ export default function About() {
             <Image
               src={portrait}
               width={300}
-              height={400}
+              height={300}
               loading="eager"
-              alt={`${site.founder} presenting “Building agentic workflows” to an audience`}
+              alt={`${site.founder} giving a lecture at the University of Cambridge`}
             />
           </div>
           <figcaption className="label">
@@ -58,8 +58,7 @@ export default function About() {
         <div className="story space-y-6">
           <h3>AI engineering at causaLens</h3>
           <p>
-            As a Lead Forward-Deployed AI Engineer at{" "}
-            <a href="https://causalens.com/">causaLens</a>, I work with
+            As a Lead Forward-Deployed AI Engineer at causaLens, I work with
             enterprise clients across industries to identify processes we can
             automate. I lead a team of engineers who build and deploy AI agents
             that carry out those workflows.

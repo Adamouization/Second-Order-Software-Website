@@ -6,6 +6,7 @@ import { Arrow, GeneralContact, SelectedWork } from "./shared";
 import { services } from "./services";
 import { site, origin, pageMetadata } from "./site";
 import Philosophy from "./philosophy";
+import ToonComparison from "./toon-comparison";
 
 export const metadata = pageMetadata(
   "/",
@@ -46,22 +47,37 @@ const structuredData = {
 const productLinks = site.products;
 const products = {
   checklist: {
+    icon: "/checklist.png",
     skills: "Web applications · Data modelling",
     ...productLinks.checklist,
     description:
       "Track your Pokémon card collection by species and see which gaps are left in your National Pokédex.",
     preview: (
       <div className="preview dex">
+        <div className="confetti">
+          {Array.from({ length: 28 }, (_, i) => (
+            <i key={i} style={{
+              rotate: `${i * 137.5}deg`,
+              backgroundColor: ["#ff577d", "#19b99b", "#5345ff", "#ffbb22"][i % 4],
+            }} />
+          ))}
+        </div>
         <div className="tracker">
           <div className="flex items-center gap-[.65em]">
             <Image src="/checklist.png" width={48} height={48} alt="" />
             National Pokédex
           </div>
-          <div className="progress" /> <small>684 / 1,025 collected</small>
+          <div className="progress" />
+          <small>
+            <span>684</span>
+            <span>1,025</span> / 1,025 collected
+          </small>
           {["Bulbasaur", "Ivysaur", "Venusaur"].map((name, i) => (
             <div className="species" key={name}>
               #00{i + 1} <strong>{name}</strong>
-              <span>{i !== 1 && "✓"}</span>
+              <span className={name === "Ivysaur" ? "missing" : undefined}>
+                ✓
+              </span>
             </div>
           ))}
         </div>
@@ -69,26 +85,15 @@ const products = {
     ),
   },
   toon: {
+    icon: "/toonstyle.png",
     skills: "Generative AI · Image processing",
     ...productLinks.toon,
     description:
       "Turn a selfie, family photo or pet portrait into a cartoon. Choose an illustration style and let AI redraw the scene.",
-    preview: (
-      <div className="preview toon">
-        {["photo", "cartoon"].map((name) => (
-          <Image
-            key={name}
-            width={600}
-            height={400}
-            src={`/${name}.webp`}
-            sizes="(min-width:768px) 24vw, 45vw"
-            alt=""
-          />
-        ))}
-      </div>
-    ),
+    preview: <ToonComparison />,
   },
   globe: {
+    icon: "/globeflix.png",
     skills: "Data integration · Search",
     ...productLinks.globe,
     previewDescription: "Example: titles available in both the USA and the UK.",
@@ -96,13 +101,25 @@ const products = {
       "Find films and shows you can watch together across borders by comparing Netflix and Disney+ catalogues in two countries.",
     preview: (
       <div className="preview globe">
-        <span>USA</span>
-        <span>UK</span>
-        <i />
+        <svg viewBox="0 0 1000 390" className="venn">
+          <linearGradient id="overlap" x2="0" y2="1">
+            <stop stopColor="#c4ff91" />
+            <stop offset="1" stopColor="#8fffea" />
+          </linearGradient>
+          <g fill="none" stroke="#fffd">
+            <circle cx="365" cy="195" r="195" vectorEffect="non-scaling-stroke" />
+            <circle cx="635" cy="195" r="195" vectorEffect="non-scaling-stroke" />
+          </g>
+          <path fill="url(#overlap)" d="M500 54.288a195 195 0 0 1 0 281.424a195 195 0 0 1 0-281.424" />
+          <path fill="#282641" d="M484 165l48 30-48 30z" />
+          <text x="320" y="207">USA</text>
+          <text x="680" y="207">UK</text>
+        </svg>
       </div>
     ),
   },
   receipt: {
+    icon: "/receipt.png",
     skills: "Automation · Integrations · Printing",
     ...productLinks.receipt,
     description:
@@ -203,20 +220,26 @@ export default function Home() {
             products.receipt,
             products.checklist,
           ].map((product) => (
-            <a className="product" href={product.href} key={product.name}>
-              <div aria-hidden="true">{product.preview}</div>
-              <h3>
-                {product.name}
-                <Arrow />
-              </h3>
-              <p>{product.description}</p>
-              <div className="label mt-4">{product.skills}</div>
-              {product === products.globe && (
-                <span className="sr-only">
-                  {products.globe.previewDescription}
-                </span>
-              )}
-            </a>
+            <div key={product.name}>
+              {product === products.toon && product.preview}
+              <a className="product" href={product.href}>
+                {product !== products.toon && (
+                  <div aria-hidden="true">{product.preview}</div>
+                )}
+                <h3>
+                  <Image src={product.icon} width={32} height={32} alt="" />
+                  {product.name}
+                  <Arrow />
+                </h3>
+                <p>{product.description}</p>
+                <div className="label mt-4">{product.skills}</div>
+                {product === products.globe && (
+                  <span className="sr-only">
+                    {products.globe.previewDescription}
+                  </span>
+                )}
+              </a>
+            </div>
           ))}
         </div>
       </section>
