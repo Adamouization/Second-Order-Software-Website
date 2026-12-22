@@ -20,10 +20,12 @@ type Part = { id: string; title: string; body: ReactNode };
 export function Notice({
   title,
   intro,
+  updated,
   parts,
 }: {
   title: string;
   intro: string;
+  updated: string;
   parts: Part[];
 }) {
   return (
@@ -39,7 +41,13 @@ export function Notice({
         </h1>
         <p>{intro}</p>
         <div className={styles.date}>
-          Last updated <time dateTime="2026-12-20">20 December 2026</time>
+          Last updated{" "}
+          <time dateTime={updated}>
+            {new Date(updated).toLocaleDateString("en-GB", {
+              dateStyle: "long",
+              timeZone: "UTC",
+            })}
+          </time>
         </div>
       </div>
       <div className={styles.layout}>

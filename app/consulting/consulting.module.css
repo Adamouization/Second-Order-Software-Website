@@ -34,6 +34,17 @@
 .specialisms h3 {
   font-size: clamp(23px, 1.85vw, 28px);
 }
+@media (min-width: 1024px) {
+  .specialisms {
+    row-gap: 18px;
+  }
+  .specialisms article {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    align-items: start;
+  }
+}
 .specialisms p {
   flex: 1;
   padding-bottom: 6px;
@@ -95,13 +106,21 @@
 .optional {
   display: grid;
   gap: 20px;
+  min-width: 0;
 }
-@media (min-width: 1024px), (min-width: 520px) and (max-width: 767px) {
+.optional > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+}
+@media (min-width: 1250px), (min-width: 620px) and (max-width: 767px) {
   .optional {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 .form input,
+.form select,
 .form textarea {
   display: block;
   width: 100%;
@@ -203,7 +222,7 @@
     font-size: 17px;
   }
   .layers {
-    width: min(90%, 380px);
+    width: min(60%, 240px);
     justify-self: center;
   }
   .specialisms {
@@ -218,5 +237,26 @@
   }
   .form button {
     width: 100%;
+  }
+  .contact {
+    padding-top: 24px;
+    gap: 16px;
+  }
+  .contact h2 {
+    font-size: 32px;
+  }
+  .contact h2 + p,
+  .contact > div > a {
+    margin-top: 10px;
+  }
+  .form input,
+  .form textarea,
+  .form select {
+    padding: 9px;
+    margin-top: 3px;
+  }
+  .form,
+  .optional {
+    gap: 12px;
   }
 }

@@ -11,6 +11,7 @@ export const metadata = noticeMetadata(
 export default function Legal() {
   return (
     <Notice
+      updated="2026-12-22"
       title="Business information"
       intro={`Who runs ${site.domain}, how to reach us and where to find the terms for our products.`}
       parts={[
@@ -63,7 +64,7 @@ export default function Legal() {
           body: (
             <>
               <p>
-                This website introduces the studio. Each product is a separate
+                This website introduces Second Order Software. Each product is a separate
                 service. Check its own website for support, pricing, terms and
                 privacy information.
               </p>

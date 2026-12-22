@@ -41,9 +41,13 @@ function Footer() {
         <div>
           <Brand />
           <small>
-            © <CopyrightYear serverYear={new Date().getFullYear()} /> {site.name}
+            © <CopyrightYear serverYear={new Date().getFullYear()} />{" "}
+            {site.name}
           </small>
-          <a href={site.companyLinkedIn} aria-label={`${site.name} on LinkedIn`}>
+          <a
+            href={site.companyLinkedIn}
+            aria-label={`${site.name} on LinkedIn`}
+          >
             LinkedIn <Arrow />
           </a>
         </div>
@@ -57,11 +61,12 @@ function Footer() {
           ))}
         </div>
         <div>
-          <h2 className="label">Studio</h2>
-          <Link href="/about">About us</Link>
-          <Link href="/consulting">Consulting</Link>
+          <h2 className="label">Company</h2>
+          <Link href="/about">About</Link>
+          <Link href="/consulting">Services</Link>
+          <Link href="/#work">Selected work</Link>
           <Link href="/#philosophy">Philosophy</Link>
-          <a href="#contact">Contact</a>
+          <Link href="/consulting#contact">Discuss a project</Link>
         </div>
         <div>
           <h2 className="label">Legal</h2>
@@ -94,18 +99,19 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <header id="top" className="wrap flex items-center justify-between">
           <Brand />
           <nav aria-label="Main">
+            <Link href="/consulting">Services</Link>
+            <Link href="/#work">Work</Link>
             <Link href="/#products">Products</Link>
-            <Link href="/consulting">Consulting</Link>
-            <Link href="/#philosophy">Philosophy</Link>
-            <Link href="/about">About us</Link>
-            <a href="#contact">
-              Contact <Arrow />
-            </a>
+            <Link href="/about">About</Link>
+            <Link href="/consulting#contact">
+              <span className="hidden sm:inline">Discuss a project</span>
+              <span className="sm:hidden">Contact</span> <Arrow />
+            </Link>
           </nav>
         </header>
-        <AnalyticsChoices />
         <main id="main">{children}</main>
         <Footer />
+        <AnalyticsChoices />
       </body>
     </html>
   );

@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { trackEnquiry } from "../analytics";
 import styles from "./consulting.module.css";
 
-// An explicit empty value opts into email drafts; an unset ID uses the studio form.
+// An explicit empty value opts into email drafts; an unset ID uses the default form.
 const formId = (process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID ?? "mvkrwgbj").trim();
 const endpoint =
   formId && /^[a-zA-Z0-9_-]+$/.test(formId)
@@ -52,12 +53,12 @@ export default function Enquiry({ workEmail }: { workEmail: string }) {
       return;
     }
     if (!endpoint) {
-      const phone = String(data.get("phone")).trim();
+      const service = String(data.get("service")).trim();
       const company = String(data.get("company")).trim();
       const details = [
         name,
         email,
-        phone && `Phone: ${phone}`,
+        service && `Service: ${service}`,
         company && `Company: ${company}`,
       ]
         .filter(Boolean)
@@ -81,6 +82,7 @@ export default function Enquiry({ workEmail }: { workEmail: string }) {
       if (!response.ok) throw new Error("Enquiry rejected");
       form.reset();
       setStatus("sent");
+      trackEnquiry();
     } catch {
       setStatus("error");
     } finally {
@@ -142,7 +144,7 @@ export default function Enquiry({ workEmail }: { workEmail: string }) {
       </div>
       <div>
         <label htmlFor="email">
-          Email <span aria-hidden="true">*</span>
+          Work email <span aria-hidden="true">*</span>
         </label>
         <input
           {...validation("email")}
@@ -158,18 +160,16 @@ export default function Enquiry({ workEmail }: { workEmail: string }) {
       </div>
       <div className={styles.optional}>
         <div>
-          <label htmlFor="phone">Phone number</label>
-          <input
-            id="phone"
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            maxLength={50}
-            readOnly={busy}
-          />
+          <label htmlFor="service">What do you need help with?</label>
+          <select id="service" name="service" disabled={busy}>
+            <option value="">Other / unsure</option>
+            <option>AI &amp; automation</option>
+            <option>Software engineering</option>
+            <option>Data science &amp; ML</option>
+          </select>
         </div>
         <div>
-          <label htmlFor="company">Company name</label>
+          <label htmlFor="company">Company (optional)</label>
           <input
             id="company"
             name="company"
@@ -182,11 +182,11 @@ export default function Enquiry({ workEmail }: { workEmail: string }) {
       </div>
       <div>
         <label htmlFor="message">
-          Project details <span aria-hidden="true">*</span>
+          Tell us about your project <span aria-hidden="true">*</span>
         </label>
         <textarea
           {...validation("message")}
-          rows={5}
+          rows={4}
           maxLength={endpoint ? 5000 : 1200}
         />
         {errors.message && (

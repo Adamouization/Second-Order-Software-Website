@@ -11,6 +11,7 @@ export const metadata = noticeMetadata(
 export default function Terms() {
   return (
     <Notice
+      updated="2026-12-20"
       title="Website terms"
       intro={`These draft terms cover your use of ${site.domain}. Separate agreements apply to our software products and consulting work.`}
       parts={[

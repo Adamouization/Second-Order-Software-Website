@@ -15,3 +15,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Website positioning
+
+Describe Adam’s AI engineering at causaLens as automating business processes across industries. Use “AI agents” throughout the website instead of vendor-specific terminology. Use invoice processing as a public example and keep illustrative calculations separate from claims about client deployments.
+
+Use “Second Order Software” or “we” for the business and first person for Adam’s own story. Avoid calling the business a studio or offering fractional CTO services. Lead with hands-on AI automation, software engineering and data science. Distinguish Adam’s employment history from client projects. Keep the consent banner at the bottom so the opening message stays visible.

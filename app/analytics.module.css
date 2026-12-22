@@ -1,6 +1,15 @@
 .banner {
   background: #efedff;
-  border-bottom: 1px solid #d6d4ed;
+  border-top: 1px solid #d6d4ed;
+  position: sticky;
+  bottom: 0;
+  z-index: 15;
+  max-height: 45dvh;
+  overflow: auto;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+html:has(.banner:not([hidden])) {
+  scroll-padding-bottom: min(45dvh, 200px);
 }
 @media (scripting: none) {
   .banner {

@@ -12,8 +12,9 @@ export const metadata = noticeMetadata(
 export default function Privacy() {
   return (
     <Notice
+      updated="2026-12-22"
       title="Privacy notice"
-      intro={`This draft covers visits to ${site.domain} and messages you send to the studio. Our software products and client projects have their own arrangements.`}
+      intro={`This draft covers visits to ${site.domain} and messages you send us. Our software products and client projects have their own arrangements.`}
       parts={[
         {
           id: "controller",
@@ -53,9 +54,8 @@ export default function Privacy() {
               <p>
                 The <Link href="/consulting#contact">project form</Link>{" "}
                 requires your name, email address and project details so we can
-                understand your request and reply. Phone number and company name
-                are optional. We can use them to arrange a call or understand
-                your organisation.
+                understand your request and reply. You can include your company
+                and select a service to give us more context.
               </p>
               <p>
                 Your browser sends the form directly to Formspree for
@@ -94,12 +94,13 @@ export default function Privacy() {
               </p>
               <p>
                 Only if you accept, we load Google Tag Manager so analytics tags
-                can measure page visits and help us improve the site. Depending
-                on the tags enabled, Google may process page URLs, referrers,
-                browser and device details, IP addresses, online identifiers and
-                activity. Analytics cookies can recognise repeat visits. Our
-                proposed basis for this processing is consent. Advertising
-                permissions stay denied.
+                can measure page visits and successful project enquiries. The
+                enquiry event contains no form values. Depending on the tags
+                enabled, Google may process page URLs, referrers, browser and
+                device details, IP addresses, online identifiers and activity.
+                Analytics cookies can recognise repeat visits. Our proposed
+                basis for this processing is consent. Advertising permissions
+                stay denied.
               </p>
               <p>
                 If Google Analytics is enabled, cookies such as{" "}

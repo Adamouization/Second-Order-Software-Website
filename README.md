@@ -1,8 +1,8 @@
 # Second Order Software
 
-Studio website using the Next.js App Router, TypeScript, Tailwind CSS and npm. Next.js prerenders `/`, `/about`, `/consulting`, `/legal`, `/privacy` and `/terms`. The interactive SVG in `app/plot.tsx` responds to the mouse and respects reduced motion. Fonts and preview images are served locally.
+Second Order Software uses the Next.js App Router, TypeScript, Tailwind CSS and npm. The routes in `app/site.ts` include service pages and engineering notes generated from `app/services.ts`. The interactive SVG in `app/plot.tsx` responds to the mouse and respects reduced motion. Fonts and preview images are served locally.
 
-**Launch review required.** The legal pages are drafts dated 20 December 2026. Resolve the geographic business address disclosure, jurisdiction, provider settings and other [inventory checks](DATA-INVENTORY.md) before publication. “Available on request” is interim wording. Never put private details in the public site configuration.
+**Launch review required.** The legal pages are drafts. Resolve the geographic business address disclosure, jurisdiction, provider settings and other [inventory checks](DATA-INVENTORY.md) before publication. “Available on request” is interim wording. Never put private details in the public site configuration.
 
 ## Development
 
@@ -19,7 +19,7 @@ Adam controls publication. Use a Vercel project with Node.js 24.x, the Next.js p
 ### Before publishing
 
 1. Complete [the privacy and business review](DATA-INVENTORY.md), including public establishment address, home nation, transfers, retention and consent. Approve the three legal drafts before removing draft labels. Confirm the asset permissions below. The sitemap includes the drafts, so keep previews protected until approval.
-2. Run `npm ci`, `npm run lint`, `npm run build`, then `npm start` on an unused port. Check the six pages, unknown URL, metadata, links, mobile navigation, keyboard focus, reduced motion, images and mocked provider flows below. Run Lighthouse in both mobile and desktop modes with a fresh browser profile.
+2. Run `npm ci`, `npm run lint`, `npm run build`, then `npm start` on an unused port. Check all sitemap pages, unknown URL, metadata, links, mobile navigation, keyboard focus, reduced motion, images and mocked provider flows below. Run Lighthouse in both mobile and desktop modes with a fresh browser profile.
 3. Add `secondorder.software` as the production domain in **Settings → Domains**. Add `www.secondorder.software` as a permanent redirect (308) to the apex, preserving path and query. Apply the project-specific DNS records Vercel displays at the DNS provider. Preserve existing MX, SPF, DKIM, DMARC and verification records. Check certificate issuance for both names and avoid conflicting forwarding rules.
 4. Review the build-time form override and analytics configuration below before exposing the deployment. A preview can reach the same services as production. Keep provider tests intercepted unless separately authorised.
 
@@ -79,7 +79,7 @@ If the footer follows the operating system theme, use this responsive version. F
 .studio-credit:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 ```
 
-Deploy the studio assets first and check both URLs return `200` with `image/svg+xml`. If hosting remotely, allow `https://secondorder.software` in the product's `img-src` policy and review the cross-site request with its privacy owner. Alternatively, self-host the approved files on the product and change only the image URLs. Keep the studio link, descriptive alt text and visible keyboard focus. Check contrast, narrow screens and both themes before publishing.
+Deploy the brand assets first and check both URLs return `200` with `image/svg+xml`. If hosting remotely, allow `https://secondorder.software` in the product's `img-src` policy and review the cross-site request with its privacy owner. Alternatively, self-host the approved files on the product and change only the image URLs. Keep the attribution link, descriptive alt text and visible keyboard focus. Check contrast, narrow screens and both themes before publishing.
 
 ## Contact routing
 
@@ -87,7 +87,7 @@ Deploy the studio assets first and check both URLs return `200` with `image/svg+
 
 ## Consulting enquiries
 
-The consulting form defaults to `https://formspree.io/f/mvkrwgbj` with no local or Vercel configuration. Native and JavaScript submissions both POST required `name`, `email`, `message`, optional `phone` and `company`, and the `_gotcha` spam trap. JavaScript adds inline validation and submission feedback. Without JavaScript the browser uses native validation and follows Formspree’s response. Introductory calls are arranged by correspondence.
+The consulting form defaults to `https://formspree.io/f/mvkrwgbj` with no local or Vercel configuration. Native and JavaScript submissions both POST required `name`, `email`, `message`, optional `service` and `company`, and the `_gotcha` spam trap. JavaScript adds inline validation and submission feedback. Without JavaScript the browser uses native validation and follows Formspree’s response. Introductory calls are arranged by correspondence.
 
 ### Optional build-time override
 
@@ -107,7 +107,7 @@ Before publishing, verify the notification recipient, reply routing, spam filter
 
 ## Optional analytics
 
-`app/analytics.tsx` loads Google Tag Manager `GTM-P5BS3DR7` only after explicit acceptance, including on preview builds. Footer **Cookie settings** lets visitors change the `sos:analytics:v1` choice. Rejection after acceptance reloads open tabs. No code here configures a GA4 measurement ID.
+`app/analytics.tsx` loads Google Tag Manager `GTM-P5BS3DR7` only after explicit acceptance, including on preview builds. Footer **Cookie settings** lets visitors change the `sos:analytics:v2` choice. The new version requests fresh consent for measuring successful enquiries. After a successful enhanced form POST, consenting browsers push only `{ event: "enquiry_sent" }` to the data layer. Check the custom event mapping in GTM before relying on conversion reports. Rejection after acceptance reloads open tabs. No code here configures a GA4 measurement ID.
 
 Before launch audit the container, confirm the intended GA4 destination, disable automatic form tracking, exclude personal data, keep advertising denied and use a single SPA pageview strategy. See [owner checks](DATA-INVENTORY.md). Revisit consent and change the preference key version if the purposes change.
 

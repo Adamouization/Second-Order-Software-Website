@@ -11,7 +11,7 @@ declare global {
   }
 }
 
-const key = "sos:analytics:v1";
+const key = "sos:analytics:v2";
 const container = "GTM-P5BS3DR7";
 let started = false;
 type Choice = "accepted" | "rejected";
@@ -46,6 +46,15 @@ function subscribe(refresh: () => void) {
 
 function useChoice() {
   return useSyncExternalStore(subscribe, readChoice, () => "loading" as const);
+}
+
+export function trackEnquiry() {
+  if (!started || readChoice() !== "accepted") return;
+  try {
+    window.dataLayer?.push({ event: "enquiry_sent" });
+  } catch {
+    // An optional analytics tag must never change the delivery status.
+  }
 }
 
 function startAnalytics() {
@@ -150,9 +159,8 @@ function Buttons({ close }: { close?: () => void }) {
 function Explanation({ close }: { close?: () => void }) {
   return (
     <p>
-      With your permission, we use Google Tag Manager to load analytics and
-      measure page visits using cookies. Advertising is off. You can change your
-      choice in the footer.{" "}
+      Allow Google analytics cookies to measure visits and successful enquiries?
+      No advertising. Change your choice in the footer.{" "}
       <Link href="/privacy#analytics" onClick={close}>
         Privacy notice
       </Link>

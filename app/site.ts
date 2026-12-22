@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { services } from "./services";
 
 type WebLink = `https://${string}`;
 type Profile = { name: string; href: WebLink };
@@ -58,6 +59,9 @@ export const routes = [
   "/",
   "/about",
   "/consulting",
+  ...services.flatMap(
+    ({ slug }) => [`/consulting/${slug}`, `/work/${slug}`] as const,
+  ),
   "/legal",
   "/privacy",
   "/terms",

@@ -2,29 +2,19 @@ import MotionDiagram from "./motion-diagram";
 
 const questions = [
   [
-    "Scale",
-    "How fast is one search?",
-    "When a thousand people search at once, which service hits its limit first?",
+    "AI engineering",
+    "Can an AI Agent do this task?",
+    "How will we detect when it gets something wrong?",
   ],
   [
-    "Automation",
+    "Software",
     "Can we automate payments?",
     "If a payment times out, how do we retry without charging someone twice?",
   ],
   [
-    "AI evaluation",
-    "Did the agent get this case right?",
-    "Which past failures should we test again every time the model changes?",
-  ],
-  [
-    "Maintenance",
-    "Can we ship on Friday?",
-    "If the author is away on Monday, can a teammate diagnose a fault and roll back?",
-  ],
-  [
-    "Build or buy",
-    "How long would it take to build?",
-    "Would an existing tool still cost less after three years of support and upgrades?",
+    "Data science",
+    "How accurate is the model?",
+    "What does a wrong prediction cost the business?",
   ],
 ];
 
@@ -46,9 +36,9 @@ export default function Philosophy() {
           </p>
         </div>
         <div className="question-grid label" aria-hidden="true">
-          <span>Decision</span>
+          <span>Discipline</span>
           <span>First question</span>
-          <span>Follow-up</span>
+          <span>Example follow-up questions</span>
         </div>
         <dl>
           {questions.map(([topic, first, next]) => (
@@ -62,6 +52,16 @@ export default function Philosophy() {
             </div>
           ))}
         </dl>
+      </div>
+    </section>
+  );
+}
+
+export function Notation() {
+  return (
+    <section id="philosophy">
+      <div className="wrap">
+        <h2 className="label">The thinking behind the name</h2>
         <div className="notation">
           <div>
             <h3>

@@ -1,54 +1,63 @@
-import { Arrow } from "../shared";
+import Link from "next/link";
+import { Arrow, SelectedWork } from "../shared";
+import { services } from "../services";
 import { pageMetadata, site } from "../site";
 import Enquiry from "./enquiry";
 import styles from "./consulting.module.css";
 
 const title = `Software Engineering, Data Science & AI Consulting UK — ${site.name}`;
 const description =
-  "Work with us on bespoke software, predictive models and AI automation. We can build for you or join your team as a fractional CTO or engineering consultant.";
+  "Work directly with Adam Jaamour on AI automation, bespoke software and machine learning, from technical discovery to delivery or embedded engineering.";
 
 export const metadata = pageMetadata("/consulting", title, description);
 
-const specialisms = [
-  {
-    title: "Software Engineering",
-    work: "We build bespoke SaaS products, connect your tools through backend APIs and review your software architecture.",
-    example:
-      "Your team handles every account change by email. Give customers a secure portal to manage their own subscriptions.",
-    icon: "M3 9 18 2l15 7-15 7z M3 17l15 7 15-7 M3 25l15 7 15-7",
-  },
-  {
-    title: "Data Science",
-    work: "We turn scattered records into reliable datasets and test predictive models against the decisions your team makes today.",
-    example:
-      "We can forecast demand to guide restocking or use past campaign results to predict which customers are most likely to respond to a new offer.",
-    icon: "M4 3v28h29 M9 24l7-10 6 4 10-13 M24 5h8v8",
-  },
-  {
-    title: "Agentic AI & Automation",
-    work: "We connect AI agents to your systems to handle repetitive steps and define when a workflow needs human review.",
-    example:
-      "Invoices pile up in a shared inbox. An agent can match them to purchase orders and flag price discrepancies for approval.",
-    icon: "M4 5h10v10H4z M22 21h10v10H22z M14 10h13v6m-4-4 4 4 4-4 M22 26H9v-6m-4 4 4-4 4 4",
-  },
+const questions = [
+  [
+    "What projects are a good fit?",
+    "Bring a workflow that takes too much time, a product you want to launch or a question your data might answer. One concrete example is enough to start.",
+  ],
+  [
+    "Do I need to know whether I need AI?",
+    "No. Show Adam the task and where it breaks down. A rule, a change to your software or a better use of existing tools may solve it.",
+  ],
+  [
+    "Can you work with our existing systems?",
+    "Yes. We review the available APIs, data formats and access restrictions before deciding how to integrate with your infrastructure.",
+  ],
+  [
+    "How should we handle sensitive data?",
+    "Keep personal records, credentials and confidential documents out of the enquiry form. We can start with synthetic examples and discuss access controls and data handling requirements before any transfer.",
+  ],
+  [
+    "Who owns the software and models?",
+    "Ownership and licensing depend on the project agreement and any third-party components. We’ll discuss source code, model rights and handover when scoping the work.",
+  ],
+  [
+    "Can you provide ongoing support?",
+    "Yes. We can plan training and handover to your team or scope ongoing maintenance and monitoring separately.",
+  ],
+  [
+    "How do you estimate costs?",
+    "We look at the deliverables, integrations, data quality and testing required. Where the scope is uncertain, a short investigation can identify the biggest unknowns first.",
+  ],
+  [
+    "Can you join our engineering team?",
+    "Yes. Adam can work with your engineers on a defined part of the project, using your team’s development and review process.",
+  ],
 ];
 
 const steps = [
   [
-    "Discovery",
-    "Show us how your team works today. We’ll identify what’s getting in the way and agree how to measure improvement.",
+    "Technical discovery",
+    "Investigate a bottleneck, review your architecture or compare building and buying. Leave with a recommendation and a way to measure success.",
   ],
   [
-    "Scoping",
-    "Together we decide what to tackle first, which data and systems we’ll need, and what a successful result looks like.",
+    "Project delivery",
+    "Agree the scope and build a product, model or workflow in stages. Your team tests it on real tasks before rollout and handover.",
   ],
   [
-    "Building",
-    "We build the product, model or AI workflow in stages. Your team tries it on real tasks, and we use the results to refine it.",
-  ],
-  [
-    "Delivery",
-    "We adapt delivery to your team. We can roll out the solution with you, train the people who’ll run it or provide ongoing support.",
+    "Embedded engineering",
+    "Bring Adam into your team to work alongside your engineers, solve a specific technical problem and share the knowledge needed to maintain the result.",
   ],
 ];
 
@@ -92,7 +101,7 @@ export default function Consulting() {
         <div>
           <div className="label">
             <i />
-            Consulting
+            Services
           </div>
           <h1>
             Complex problems.
@@ -100,15 +109,11 @@ export default function Consulting() {
             <em>Practical solutions.</em>
           </h1>
           <p>
-            We help businesses build software, make better use of their data and
-            automate complex workflows with AI.
-          </p>
-          <p>
-            We bring engineering experience from Formula 1, financial services
-            and artificial intelligence to your project.
+            Work directly with Adam Jaamour to automate a complex process, build
+            bespoke software or turn your data into a predictive model.
           </p>
           <a href="#contact" className="button mt-8">
-            Get in touch <Arrow direction="down" />
+            Discuss a project <Arrow direction="down" />
           </a>
         </div>
         <Layers />
@@ -118,7 +123,7 @@ export default function Consulting() {
           How we can help<em>.</em>
         </h2>
         <div className={styles.specialisms}>
-          {specialisms.map(({ title, work, example, icon }) => (
+          {services.map(({ title, summary, example, icon, slug }) => (
             <article key={title}>
               <svg
                 width="36"
@@ -133,8 +138,12 @@ export default function Consulting() {
               >
                 <path d={icon} />
               </svg>
-              <h3>{title}</h3>
-              <p>{work}</p>
+              <h3>
+                <Link href={`/consulting/${slug}`}>
+                  {title} <Arrow />
+                </Link>
+              </h3>
+              <p>{summary}</p>
               <div className={styles.example}>
                 <span className="label">For example</span>
                 {example}
@@ -143,6 +152,7 @@ export default function Consulting() {
           ))}
         </div>
       </section>
+      <SelectedWork />
       <section className={styles.process}>
         <div className="wrap split">
           <div>
@@ -150,8 +160,8 @@ export default function Consulting() {
               Working together<em>.</em>
             </h2>
             <p>
-              We adapt to your needs and how you work. We can build for you or
-              join your team as a fractional CTO or engineering consultant.
+              Choose the kind of help you need today. If you’re unsure, start
+              with the problem and we’ll suggest a first step.
             </p>
           </div>
           <ol>
@@ -167,18 +177,27 @@ export default function Consulting() {
           </ol>
         </div>
       </section>
+      <section className="wrap split faq">
+        <h2>
+          Common questions<em>.</em>
+        </h2>
+        <div>
+          {questions.map(([question, answer]) => (
+            <details key={question}>
+              <summary>{question}</summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
       <section className={`wrap split ${styles.contact}`} id="contact">
         <div>
           <h2>
             Tell us about your project<em>.</em>
           </h2>
           <p>
-            What’s the problem, when do you need a solution and what constraints
-            should we know about?
-          </p>
-          <p>
-            Prefer to talk? Ask us to arrange an introductory call in your
-            message.
+            What’s getting in your way? Adam will review your enquiry personally
+            and suggest a next step.
           </p>
           <a className="text-link" href={`mailto:${workEmail}`}>
             {workEmail} <Arrow />
